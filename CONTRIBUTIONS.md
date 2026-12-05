@@ -7,7 +7,7 @@ Fill every bracket from real work. Commit IDs must come from your own `git log`.
 | Member                                                 | Registration No. | Technical contribution               | Files / functions                                                                    | Video timestamp | Demonstrated component            | Repository evidence |
 | ------------------------------------------------------ | ---------------- | ------------------------------------ | ------------------------------------------------------------------------------------ | --------------- | --------------------------------- | ------------------- |
 | 1: Thanigaivel Soundararajan (coordinator _[confirm]_) | 2025AA05980      | Workstream A: data and repository    | `scripts/generate_data.py`, `data/`, `src/repository.py`, `src/config.py`            | _[mm:ss-mm:ss]_ | Data generation, corrupt-row test | _[commit IDs]_      |
-| 2: Mehul Kumar Wani                                    | _2025AA05133_    | Workstream A: anomaly reasoning      | `src/calibration.py`, `src/neighbors.py`, `src/classifier.py`, `scripts/evaluate.py` | _[mm:ss-mm:ss]_ | UC1, UC2, benchmark               | _[commit IDs]_      |
+| 2: Mehul Kumar Wani                                    | 2025AA05133    | Workstream A: anomaly reasoning      | `src/calibration.py`, `src/neighbors.py`, `src/classifier.py`, `scripts/evaluate.py` | _[mm:ss-mm:ss]_ | UC1, UC2, benchmark               | `9744792`           |
 | 3: Kishore Namala                                      | 2025AA05452      | Workstream B: dialogue and actions   | `src/nlu.py`, `src/dialogue_manager.py`, `src/session.py`, `src/actions.py`          | _[mm:ss-mm:ss]_ | UC3, UC4, approval gate           | _[commit IDs]_      |
 | 4: _[Name]_                                            | _[Reg]_          | Workstream B: interface, tests, docs | `src/app.py`, `src/responses.py`, `templates/`, `static/`, `tests/`, `docs/`         | _[mm:ss-mm:ss]_ | Startup, API, UC5, pytest         | _[commit IDs]_      |
 
@@ -27,6 +27,6 @@ We declare that the identified contributions are accurate, code and evaluation e
 | Member | Registration No. | Owned source files / tasks | Commit IDs / evidence | Signature / date |
 | ------ | ---------------- | -------------------------- | --------------------- | ---------------- |
 | 1      | 2025AA05980      | _[ ]_                      | _[ ]_                 | _[ ]_            |
-| 2      | _[ ]_            | _[ ]_                      | _[ ]_                 | _[ ]_            |
+| 2      | 2025AA05133      | `src/calibration.py`, `src/neighbors.py`, `src/classifier.py`, `scripts/evaluate.py`; UC1, UC2, benchmark | `9744792`             | _[ ]_            |
 | 3      | _[ ]_            | _[ ]_                      | _[ ]_                 | _[ ]_            |
 | 4      | _[ ]_            | _[ ]_                      | _[ ]_                 | _[ ]_            |
