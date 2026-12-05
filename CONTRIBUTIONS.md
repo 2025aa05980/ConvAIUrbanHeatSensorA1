@@ -11,6 +11,7 @@ Fill every bracket from real work. Commit IDs must come from your own `git log`.
 | 3: Kishore Namala                                      | 2025AA05452      | Workstream B: dialogue and actions   | `src/nlu.py`, `src/dialogue_manager.py`, `src/session.py`, `src/actions.py`          | _[mm:ss-mm:ss]_ | UC3, UC4, approval gate           | _[commit IDs]_      |
 | 4: Ved Prakash                                           | 2025AA05979        | Workstream B: interface, tests, docs | `src/app.py`, `src/responses.py`, `templates/`, `static/`, `tests/`, `docs/`         | _[mm:ss-mm:ss]_ | Startup, API, UC5, pytest         | _[commit IDs]_      |
 
+
 ## Challenge and resolution (each member writes their own)
 
 | Member | Challenge | Resolution |
@@ -29,4 +30,4 @@ We declare that the identified contributions are accurate, code and evaluation e
 | 1      | 2025AA05980      | _[ ]_                      | _[ ]_                 | _[ ]_            |
 | 2      | 2025AA05133      | `src/calibration.py`, `src/neighbors.py`, `src/classifier.py`, `scripts/evaluate.py`; UC1, UC2, benchmark | `9744792`             | _[ ]_            |
 | 3      | _[ ]_            | _[ ]_                      | _[ ]_                 | _[ ]_            |
-| 4      | _[ ]_            | _[ ]_                      | _[ ]_                 | _[ ]_            |
+| 4      | 2025AA05979      | _[ ]_                      | _[ ]_                 | _[ ]_            |
