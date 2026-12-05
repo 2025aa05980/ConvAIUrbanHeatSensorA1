@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat-Sensor Review Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Urban Heat-Sensor Calibration &amp; Anomaly Review</h1>
+  <p class="banner">Synthetic data only. Tickets and alerts are simulated; nothing is executed.</p>
+</header>
+<main>
+  <section id="log" aria-live="polite"></section>
+  <p id="context">Context: none</p>
+  <form id="form">
+    <input id="message" maxlength="500" autocomplete="off" aria-label="Message"
+           placeholder="e.g. Check HS-201 today">
+    <button type="submit">Send</button>
+  </form>
+  <div id="samples">
+    <button type="button">Check HS-201 today</button>
+    <button type="button">Is HS-101 seeing a heat event this afternoon?</button>
+    <button type="button">What about its neighbors?</button>
+    <button type="button">Log a recalibration check for it</button>
+    <button type="button">confirm</button>
+    <button type="button">reset</button>
+  </div>
+</main>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

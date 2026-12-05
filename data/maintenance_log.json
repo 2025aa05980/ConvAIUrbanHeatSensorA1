@@ -1,0 +1,37 @@
+{
+ "meta": {
+  "synthetic": true,
+  "generator_seed": 57,
+  "reference_time": "2026-07-15T18:00:00"
+ },
+ "entries": [
+  {
+   "entry_id": "MNT-001",
+   "sensor_id": "HS-201",
+   "date": "2026-05-20",
+   "type": "inspection",
+   "note": "Radiation shield discoloured; recalibration deferred."
+  },
+  {
+   "entry_id": "MNT-002",
+   "sensor_id": "HS-302",
+   "date": "2026-07-10",
+   "type": "fault",
+   "note": "Intermittent supply voltage; unit flagged FAULT."
+  },
+  {
+   "entry_id": "MNT-003",
+   "sensor_id": "HS-501",
+   "date": "2026-07-01",
+   "type": "inspection",
+   "note": "Cellular uplink weak at this mast."
+  },
+  {
+   "entry_id": "MNT-004",
+   "sensor_id": "HS-101",
+   "date": "2026-06-04",
+   "type": "calibration",
+   "note": "Routine calibration completed."
+  }
+ ]
+}

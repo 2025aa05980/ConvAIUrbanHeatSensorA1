@@ -1,0 +1,251 @@
+{
+ "meta": {
+  "synthetic": true,
+  "generator_seed": 57,
+  "reference_time": "2026-07-15T18:00:00"
+ },
+ "calibration_interval_days": 180,
+ "drift_grace_days": 90,
+ "records": [
+  {
+   "record_id": "CAL-001-1",
+   "sensor_id": "HS-101",
+   "calibrated_on": "2025-12-06",
+   "offset_found_c": 0.1,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-001-2",
+   "sensor_id": "HS-101",
+   "calibrated_on": "2026-06-04",
+   "offset_found_c": 0.15,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-002-1",
+   "sensor_id": "HS-102",
+   "calibrated_on": "2025-11-22",
+   "offset_found_c": 0.15,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-002-2",
+   "sensor_id": "HS-102",
+   "calibrated_on": "2026-05-21",
+   "offset_found_c": 0.2,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-003-1",
+   "sensor_id": "HS-103",
+   "calibrated_on": "2025-11-14",
+   "offset_found_c": 0.2,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-003-2",
+   "sensor_id": "HS-103",
+   "calibrated_on": "2026-05-13",
+   "offset_found_c": 0.25,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-004-1",
+   "sensor_id": "HS-104",
+   "calibrated_on": "2025-12-09",
+   "offset_found_c": 0.25,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-004-2",
+   "sensor_id": "HS-104",
+   "calibrated_on": "2026-06-07",
+   "offset_found_c": 0.1,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-005-1",
+   "sensor_id": "HS-201",
+   "calibrated_on": "2025-03-12",
+   "offset_found_c": 0.1,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-005-2",
+   "sensor_id": "HS-201",
+   "calibrated_on": "2025-09-08",
+   "offset_found_c": 0.15,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-006-1",
+   "sensor_id": "HS-202",
+   "calibrated_on": "2025-11-05",
+   "offset_found_c": 0.15,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-006-2",
+   "sensor_id": "HS-202",
+   "calibrated_on": "2026-05-04",
+   "offset_found_c": 0.2,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-007-1",
+   "sensor_id": "HS-203",
+   "calibrated_on": "2025-10-20",
+   "offset_found_c": 0.2,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-007-2",
+   "sensor_id": "HS-203",
+   "calibrated_on": "2026-04-18",
+   "offset_found_c": 0.25,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-008-1",
+   "sensor_id": "HS-204",
+   "calibrated_on": "2025-11-11",
+   "offset_found_c": 0.25,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-008-2",
+   "sensor_id": "HS-204",
+   "calibrated_on": "2026-05-10",
+   "offset_found_c": 0.1,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-009-1",
+   "sensor_id": "HS-301",
+   "calibrated_on": "2025-12-18",
+   "offset_found_c": 0.1,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-009-2",
+   "sensor_id": "HS-301",
+   "calibrated_on": "2026-06-16",
+   "offset_found_c": 0.15,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-010-1",
+   "sensor_id": "HS-302",
+   "calibrated_on": "2025-05-20",
+   "offset_found_c": 0.15,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-010-2",
+   "sensor_id": "HS-302",
+   "calibrated_on": "2025-11-16",
+   "offset_found_c": 0.2,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-011-1",
+   "sensor_id": "HS-303",
+   "calibrated_on": "2025-11-30",
+   "offset_found_c": 0.2,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-011-2",
+   "sensor_id": "HS-303",
+   "calibrated_on": "2026-05-29",
+   "offset_found_c": 0.25,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-012-1",
+   "sensor_id": "HS-304",
+   "calibrated_on": "2025-11-25",
+   "offset_found_c": 0.25,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-012-2",
+   "sensor_id": "HS-304",
+   "calibrated_on": "2026-05-24",
+   "offset_found_c": 0.1,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-013-1",
+   "sensor_id": "HS-401",
+   "calibrated_on": "2025-10-11",
+   "offset_found_c": 0.1,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-013-2",
+   "sensor_id": "HS-401",
+   "calibrated_on": "2026-04-09",
+   "offset_found_c": 0.15,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-014-1",
+   "sensor_id": "HS-501",
+   "calibrated_on": "2025-11-19",
+   "offset_found_c": 0.15,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-014-2",
+   "sensor_id": "HS-501",
+   "calibrated_on": "2026-05-18",
+   "offset_found_c": 0.2,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-016-1",
+   "sensor_id": "HS-503",
+   "calibrated_on": "2025-10-28",
+   "offset_found_c": 0.25,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  },
+  {
+   "record_id": "CAL-016-2",
+   "sensor_id": "HS-503",
+   "calibrated_on": "2026-04-26",
+   "offset_found_c": 0.1,
+   "result": "PASS",
+   "technician_role": "synthetic-field-tech"
+  }
+ ]
+}
