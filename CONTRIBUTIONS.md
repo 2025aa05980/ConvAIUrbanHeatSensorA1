@@ -26,7 +26,7 @@ We declare that the identified contributions are accurate, code and evaluation e
 
 | Member | Registration No. | Owned source files / tasks | Commit IDs / evidence | Signature / date |
 | ------ | ---------------- | -------------------------- | --------------------- | ---------------- |
-| 1      | 2025AA05980      | _[ ]_                      | _[ ]_                 | _[ ]_            |
+| 1      | 2025AA05980      | `scripts/generate_data.py`, `data/`, `src/repository.py`, `src/config.py` | Data generation, corrupt-row test | _[ ]_            |
 | 2      | 2025AA05133      | `src/calibration.py`, `src/neighbors.py`, `src/classifier.py`, `scripts/evaluate.py`; UC1, UC2, benchmark | `9744792`             | _[ ]_            |
 | 3      | _[ ]_            | _[ ]_                      | _[ ]_                 | _[ ]_            |
 | 4      | _[ ]_            | _[ ]_                      | _[ ]_                 | _[ ]_            |
