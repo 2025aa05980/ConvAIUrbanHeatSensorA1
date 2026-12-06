@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start Ollama and load the NLU model on a lab GPU node (e.g. BITS Prayogshala).
+# Start Ollama and load the NLU model on a lab GPU node
 # Safe to re-run: each step is skipped if already done.
 # Usage:  bash scripts/start_ollama.sh        then:  USE_LLM=1 python -m src.app
 set -euo pipefail
