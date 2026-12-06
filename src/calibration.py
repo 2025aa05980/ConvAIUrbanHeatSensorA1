@@ -4,7 +4,6 @@ Answers: "How trustworthy is this sensor's calibration on a given day?"
 Combines the calibration history (last PASS date, interval, grace period), the
 per-model nominal drift rate and the sensor's health flags into a single
 CalibrationAssessment that the classifier and neighbour comparison consume.
-Owner: Member 2 (Workstream A, anomaly reasoning).
 """
 from __future__ import annotations
 

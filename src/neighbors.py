@@ -3,7 +3,7 @@
 Finds sensors in the same zone within config.NEIGHBOR_RADIUS_KM of a target and
 checks whether they saw the same baseline-relative deviation over the same
 hours. Widespread agreement points to a real heat event; an isolated target
-points to a sensor problem. Owner: Member 2 (Workstream A, anomaly reasoning).
+points to a sensor problem.
 """
 from __future__ import annotations
 

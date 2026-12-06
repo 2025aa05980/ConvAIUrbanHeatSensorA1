@@ -8,7 +8,7 @@ to Decision.reasoning, so every verdict can be traced. Order:
   4. positive peak, neighbours agree        -> LOCAL_HEAT_EVENT
   5. isolated peak + calibration/health     -> SENSOR_DRIFT
   6. anything else                          -> INCONCLUSIVE
-All thresholds live in config.py. Owner: Member 2 (Workstream A).
+All thresholds live in config.py.
 """
 from __future__ import annotations
 
