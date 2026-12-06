@@ -33,6 +33,7 @@ ollama serve &                                  # no systemd in the lab containe
 ollama pull qwen2.5:7b-instruct                 # about 4.7 GB, 4-bit
 USE_LLM=1 python -m src.app                     # warms the model at start-up
 ```
+On a lab GPU node (e.g. BITS Prayogshala, no systemd; a restart may give a fresh node): `bash scripts/start_ollama.sh` does all of the above and is safe to re-run.
 
 - CONFIRM and CANCEL are always decided by regex, so the approval gate never depends on the model.
 - The model returns JSON (`intent`, `sensor_ids`, `zone_id`, `time_phrase`). It is validated against closed lists; sensor IDs not written in the message are dropped; Python converts the time phrase to timestamps.
