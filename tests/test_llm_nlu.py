@@ -76,3 +76,16 @@ def test_warm_up_reports_failure_instead_of_crashing(monkeypatch):
     monkeypatch.setattr(nlu.urllib.request, "urlopen", unreachable)
     assert nlu.warm_up() is False
 
+
+
+@pytest.mark.parametrize("text", ["Show its calibration history", "Check the central zone"])
+def test_invented_sensor_ids_are_dropped(monkeypatch, ctx, text):
+    monkeypatch.setattr(nlu, "_call_ollama", fake_reply(sensor_ids=["HS-102"]))
+    parsed = run(ctx, text)
+    assert parsed.source == "llm"
+    assert parsed.sensor_ids == []
+
+
+def test_shorthand_sensor_id_is_kept(monkeypatch, ctx):
+    monkeypatch.setattr(nlu, "_call_ollama", fake_reply(sensor_ids=["HS-303"]))
+    assert run(ctx, "Is 303 ok?").sensor_ids == ["HS-303"]

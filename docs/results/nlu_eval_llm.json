@@ -2,13 +2,13 @@
   "summary": {
     "n": 42,
     "field_accuracy": {
-      "intent": 0.81,
-      "sensor_ids": 0.952,
+      "intent": 0.762,
+      "sensor_ids": 1.0,
       "zone_id": 1.0,
       "window": 0.929
     },
     "exact_match": 0.714,
-    "prediction_agreement": 0.667
+    "prediction_agreement": 0.619
   },
   "results": [
     {
@@ -48,14 +48,10 @@
     {
       "id": 3,
       "text": "What about its neighbors?",
-      "wrong": [
-        "sensor_ids"
-      ],
+      "wrong": [],
       "got": {
         "intent": "NEIGHBORS",
-        "sensor_ids": [
-          "HS-201"
-        ],
+        "sensor_ids": [],
         "zone_id": null,
         "window": null
       },
@@ -90,14 +86,10 @@
     {
       "id": 6,
       "text": "is the river sensor acting weird?",
-      "wrong": [
-        "sensor_ids"
-      ],
+      "wrong": [],
       "got": {
         "intent": "ANALYZE",
-        "sensor_ids": [
-          "HS-201"
-        ],
+        "sensor_ids": [],
         "zone_id": "Z-RIVER",
         "window": null
       },
@@ -252,9 +244,11 @@
     {
       "id": 17,
       "text": "show me all the sensors that are broken in the Riverside",
-      "wrong": [],
+      "wrong": [
+        "intent"
+      ],
       "got": {
-        "intent": "LIST",
+        "intent": "ANALYZE",
         "sensor_ids": [],
         "zone_id": "Z-RIVER",
         "window": null
@@ -358,9 +352,11 @@
     {
       "id": 25,
       "text": "How many sensors are faulty today?",
-      "wrong": [],
+      "wrong": [
+        "intent"
+      ],
       "got": {
-        "intent": "ANALYZE",
+        "intent": "LIST",
         "sensor_ids": [],
         "zone_id": null,
         "window": [

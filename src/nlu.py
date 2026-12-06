@@ -141,13 +141,14 @@ SYSTEM_PROMPT = """You convert one user message for an urban heat-sensor assista
 Reply with JSON only, with exactly these keys: intent, sensor_ids, zone_id, time_phrase.
 
 intent: exactly one of
-  ANALYZE      check whether a sensor's readings show drift, a heat event or normal
+  ANALYZE      check whether a sensor's readings show drift, a heat event or normal;
+               also "check" or "how is" a zone or all sensors
   NEIGHBORS    compare a sensor with the sensors near it
   EXPLAIN      ask why the assistant reached its last verdict
   CALIBRATION  ask about calibration or maintenance history
   LOG_TICKET   ask to create a recalibration / maintenance ticket
   ALERT        ask to raise or send an alert
-  LIST         ask which sensors exist, in a zone or overall
+  LIST         ask which or how many sensors exist, not how they are doing
   HELP, GREETING, RESET
   UNKNOWN      anything else, including requests outside heat sensors
 
@@ -209,6 +210,12 @@ def _validate(d: dict, zones: dict[str, str]) -> None:
         raise ValueError("bad time_phrase")
 
 
+def _grounded(sensor_ids: list[str], text: str) -> list[str]:
+    """Keep only IDs whose number appears in the text. "its" or "the zone" name no sensor,
+    so an ID the model adds there is invented, and the session's sensor must be kept."""
+    return [s for s in sensor_ids if re.search(rf"(?<!\d){s[3:]}(?!\d)", text)]
+
+
 def llm_parse(raw: str, now: datetime, data_start: datetime,
               zones: dict[str, str]) -> ParsedInput:
     regex_result = parse(raw, now, data_start, zones)
@@ -220,6 +227,6 @@ def llm_parse(raw: str, now: datetime, data_start: datetime,
     except (OSError, ValueError, KeyError, TypeError):
         return regex_result
     window, error = extract_window(d["time_phrase"] or "", now, data_start)
-    return ParsedInput(regex_result.text, d["intent"], d["sensor_ids"],
+    return ParsedInput(regex_result.text, d["intent"], _grounded(d["sensor_ids"], regex_result.text),
                        d["zone_id"], window, error, "llm")
 
