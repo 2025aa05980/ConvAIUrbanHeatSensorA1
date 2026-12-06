@@ -178,7 +178,7 @@ def _call_ollama(text: str) -> dict:
         "format": "json",
         "stream": False,
         "options": {"temperature": 0, "seed": 57},
-        "keep_alive": "30m",
+        "keep_alive": "24h",
     }
     req = urllib.request.Request(OLLAMA_URL, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
@@ -186,6 +186,16 @@ def _call_ollama(text: str) -> dict:
         reply = json.loads(resp.read())
     return json.loads(reply["message"]["content"])
 
+def warm_up(timeout_s: float = 180) -> bool:
+    """Load the model into GPU memory before the first user turn."""
+    body = {"model": OLLAMA_MODEL, "messages": [], "keep_alive": "24h"}
+    req = urllib.request.Request(OLLAMA_URL, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s):
+            return True
+    except OSError:
+        return False 
 
 def _validate(d: dict, zones: dict[str, str]) -> None:
     if d.get("intent") not in LLM_INTENTS:
