@@ -45,7 +45,7 @@ Development-container run (Python 3.13.18, Flask 3.1.3). **Re-run on BITS Prayog
 | Workload | 400 classification cases; 5 x 200 API requests |
 
 
-## NLU evaluation (Member 3)
+## NLU evaluation
 Reproduce with `python -m scripts.evaluate_nlu --parser regex|llm` and `python -m scripts.time_nlu` (results in `docs/results/`). Set: 42 hand-labelled utterances (`tests/data/nlu_eval.json`), written before the LLM prompt and not used to tune it.
 
 | Metric | Regex | LLM (`qwen2.5:7b-instruct`, T=0, seed 57) |

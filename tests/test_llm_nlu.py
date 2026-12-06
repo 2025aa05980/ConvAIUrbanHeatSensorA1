@@ -1,4 +1,4 @@
-"""LLM NLU tests (Member 3). No GPU or Ollama needed: the LLM call is faked."""
+"""LLM NLU tests. No GPU or Ollama needed: the LLM call is faked."""
 import pytest
 
 from src import config, nlu

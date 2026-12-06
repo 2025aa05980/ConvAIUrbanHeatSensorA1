@@ -24,7 +24,7 @@ python -m src.app
 ```
 Open http://127.0.0.1:5000/. Set `HOST` or `PORT` in the shell if your lab environment requires it. Use `HOST=0.0.0.0` only on a trusted network, because there is no authentication.
 
-## Optional: LLM-based NLU (Member 3)
+## Optional: LLM-based NLU
 By default the assistant uses the regex parser and needs no GPU. Setting `USE_LLM=1` makes it parse each message with a local LLM through [Ollama](https://ollama.com), and fall back to regex on any failure.
 
 ```bash

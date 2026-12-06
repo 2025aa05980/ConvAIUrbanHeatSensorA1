@@ -1,7 +1,7 @@
 """NLU evaluation: score a parser against tests/data/nlu_eval.json.
 
 Usage:  python -m scripts.evaluate_nlu --parser regex
-Owner:  Member 3 (Kishore Namala)
+Owner:  Kishore Namala
 """
 from __future__ import annotations
 
