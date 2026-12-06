@@ -25,7 +25,8 @@
           "2026-07-15T00:00",
           "2026-07-15T18:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 2,
@@ -41,7 +42,8 @@
           "2026-07-15T12:00",
           "2026-07-15T18:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 3,
@@ -52,7 +54,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 4,
@@ -65,7 +68,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 5,
@@ -76,7 +80,8 @@
         "sensor_ids": [],
         "zone_id": "Z-RIVER",
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 6,
@@ -89,7 +94,8 @@
         "sensor_ids": [],
         "zone_id": "Z-RIVER",
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 7,
@@ -104,7 +110,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 8,
@@ -119,7 +126,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 9,
@@ -138,7 +146,8 @@
           "2026-07-15T06:00",
           "2026-07-15T11:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 10,
@@ -153,7 +162,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 11,
@@ -166,7 +176,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 12,
@@ -177,7 +188,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 13,
@@ -190,7 +202,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 14,
@@ -203,7 +216,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 15,
@@ -214,7 +228,8 @@
         "sensor_ids": [],
         "zone_id": "Z-CENTRAL",
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 16,
@@ -227,7 +242,8 @@
         "sensor_ids": [],
         "zone_id": "Z-INDUS",
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 17,
@@ -238,7 +254,8 @@
         "sensor_ids": [],
         "zone_id": "Z-RIVER",
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 18,
@@ -251,7 +268,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 19,
@@ -265,7 +283,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 20,
@@ -278,7 +297,8 @@
         "sensor_ids": [],
         "zone_id": "Z-PARK",
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 21,
@@ -291,7 +311,8 @@
         "sensor_ids": [],
         "zone_id": "Z-CENTRAL",
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 22,
@@ -304,7 +325,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 23,
@@ -315,7 +337,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 24,
@@ -329,7 +352,8 @@
           "2026-07-13T18:00",
           "2026-07-15T18:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 25,
@@ -343,7 +367,8 @@
           "2026-07-15T00:00",
           "2026-07-15T18:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 26,
@@ -358,7 +383,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 27,
@@ -373,7 +399,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 28,
@@ -388,7 +415,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 29,
@@ -406,7 +434,8 @@
           "2026-07-13T18:00",
           "2026-07-15T18:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 30,
@@ -419,7 +448,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 31,
@@ -434,7 +464,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 32,
@@ -447,7 +478,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 33,
@@ -460,7 +492,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 34,
@@ -473,7 +506,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 35,
@@ -486,7 +520,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 36,
@@ -503,7 +538,8 @@
           "2026-07-14T00:00",
           "2026-07-14T23:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 37,
@@ -517,7 +553,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 38,
@@ -531,7 +568,8 @@
           "2026-07-15T06:00",
           "2026-07-15T18:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 39,
@@ -547,7 +585,8 @@
           "2026-07-15T06:00",
           "2026-07-15T11:00"
         ]
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 40,
@@ -560,7 +599,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 41,
@@ -571,7 +611,8 @@
         "sensor_ids": [],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     },
     {
       "id": 42,
@@ -584,7 +625,8 @@
         ],
         "zone_id": null,
         "window": null
-      }
+      },
+      "source": "regex"
     }
   ]
 }

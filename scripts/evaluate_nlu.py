@@ -36,7 +36,8 @@ def score_entry(entry: dict, parsed) -> dict:
         "id": entry["id"],
         "text": entry["text"],
         "wrong": wrong,
-        "got": got
+        "got": got,
+        "source": parsed.source,
     }
 
 
@@ -60,7 +61,9 @@ def summarise(results: list[dict], entries: list[dict]) -> dict:
 def get_parser(name: str):
     if name == "regex":
         return nlu.parse
-    raise SystemExit(f"Unknown parser '{name}' (Step 2 adds 'llm').")
+    if name == "llm":
+        return nlu.llm_parse
+    raise SystemExit(f"Unknown parser '{name}'. Use regex or llm.")
 
 
 def main() -> None:
@@ -75,6 +78,7 @@ def main() -> None:
     parse = get_parser(args.parser)
 
     results = [score_entry(e, parse(e["text"], data_end, data_start, zones)) for e in entries]
+    print(f"Parsed by LLM: {sum(r['source'] == 'llm' for r in results)}/{len(results)}")
     summary = summarise(results, entries)
 
     print(json.dumps(summary, indent=2))
