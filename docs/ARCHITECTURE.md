@@ -27,6 +27,21 @@ sequenceDiagram
     F-->>U: JSON
 ```
 
+## NLU step (regex by default, optional LLM)
+
+```mermaid
+flowchart LR
+    M[message] --> R[regex parse]
+    R -->|CONFIRM or CANCEL| OUT[parsed input]
+    R -->|USE_LLM=0| OUT
+    R -->|USE_LLM=1| L[Qwen 2.5 7B via Ollama, T=0, JSON]
+    L --> V{valid JSON, closed lists, IDs present in text?}
+    V -->|yes| OUT
+    V -->|no, error or timeout| R2[use regex result] --> OUT
+```
+
+The LLM only reads the request. Every verdict still comes from the rule-based engine below, and every record still needs an explicit regex-matched approval.
+
 ## Decision rules
 
 Delta = reading minus the sensor's calibrated baseline for that hour. The peak is the 3 consecutive hours with the largest absolute mean delta. Neighbours are measured over those same hours.

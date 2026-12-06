@@ -43,3 +43,27 @@ Development-container run (Python 3.13.18, Flask 3.1.3). **Re-run on BITS Prayog
 | Library versions | `requirements.txt` |
 | Seeds | Data 57, benchmark 2026 |
 | Workload | 400 classification cases; 5 x 200 API requests |
+
+
+## NLU evaluation
+Reproduce with `python -m scripts.evaluate_nlu --parser regex|llm` and `python -m scripts.time_nlu` (results in `docs/results/`). Set: 42 hand-labelled utterances (`tests/data/nlu_eval.json`), written before the LLM prompt and not used to tune it.
+
+| Metric | Regex | LLM (`qwen2.5:7b-instruct`, T=0, seed 57) |
+|---|---|---|
+| Exact match (all four fields right) | 0.429 | 0.714 (3 identical runs) |
+| Intent accuracy | 0.452 | 0.762 |
+| Sensor ID accuracy | 0.929 | 1.000 |
+| Zone accuracy | 1.000 | 1.000 |
+| Time-window accuracy | 0.929 | 0.929 |
+| Use-case and multi-turn tests with `USE_LLM=1` | 13 of 13 | 13 of 13 |
+
+| Latency, NVIDIA RTX PRO 4500 Blackwell, 42 x 3 turns | p50 | p95 | Target |
+|---|---|---|---|
+| Full turn, regex | 0.09 ms | 0.61 ms | under 200 ms |
+| Full turn, LLM | 220 ms | 257 ms | under 5 s |
+| Model load at start-up | 101 s first time; about 4 s when cached | | |
+
+Reading the results:
+- O6 (at least 0.90) is not met. Of 12 LLM failures, 5 come from the deliberate rule that CONFIRM/CANCEL stay regex, and 3 from time phrases outside the supported forms ("last night", "since 9").
+- Items #17 and #25 carry inconsistent gold labels (group-condition questions labelled LIST and ANALYZE). They were left unchanged rather than tuned to.
+- Temperature 0 is not fully deterministic on a GPU: one early run without a seed scored 0.738. With seed 57, three runs were identical.

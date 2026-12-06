@@ -43,7 +43,8 @@ class DialogueManager:
         if len(message) > config.MAX_MESSAGE_CHARS:
             return self._reply(state, f"Message too long (limit {config.MAX_MESSAGE_CHARS} characters).",
                                "error", "UNKNOWN")
-        parsed = nlu.parse(message, self.data_end, self.data_start, self.repo.zones())
+        parse_fn = nlu.llm_parse if config.USE_LLM else nlu.parse
+        parsed = parse_fn(message, self.data_end, self.data_start, self.repo.zones())        
         intent = parsed.intent
 
         # Approval is only valid as the immediate next reply.

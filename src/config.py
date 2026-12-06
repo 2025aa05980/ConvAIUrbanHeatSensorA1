@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 
+USE_LLM = os.environ.get("USE_LLM", "0") == "1"   # opt-in: needs a GPU + running Ollama
 BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / "data"
 

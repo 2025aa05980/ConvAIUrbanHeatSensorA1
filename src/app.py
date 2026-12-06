@@ -10,7 +10,7 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request
 from werkzeug.exceptions import HTTPException
 
-from . import config
+from . import config, nlu
 from .dialogue_manager import DialogueManager
 from .repository import Repository
 
@@ -21,6 +21,8 @@ def create_app(data_dir: Path | str = config.DATA_DIR) -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
     repo = Repository(data_dir)
     manager = DialogueManager(repo)
+    if config.USE_LLM and not nlu.warm_up():
+        app.logger.warning("LLM warm-up failed; NLU will fall back to regex.")
     app.extensions["repo"], app.extensions["dialogue"] = repo, manager
 
     def chat_turn():
