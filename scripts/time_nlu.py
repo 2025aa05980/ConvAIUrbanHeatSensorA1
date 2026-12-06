@@ -1,6 +1,5 @@
 """Latency check for objective O5: regex vs LLM, NLU only and full turn.
 Usage:  python -m scripts.time_nlu            (warm the model first when timing the LLM)
-Owner:  Kishore Namala
 """
 from __future__ import annotations
 
