@@ -73,11 +73,11 @@
     "requests_per_run": 200,
     "concurrency": 1,
     "method": "in-process Flask test client (excludes network)",
-    "median_ms_mean_of_runs": 0.282,
-    "p95_ms_mean_of_runs": 0.367,
+    "median_ms_mean_of_runs": 0.253,
+    "p95_ms_mean_of_runs": 0.307,
     "p95_ms_range": [
-      0.328,
-      0.417
+      0.292,
+      0.335
     ]
   }
 }
