@@ -24,6 +24,21 @@ python -m src.app
 ```
 Open http://127.0.0.1:5000/. Set `HOST` or `PORT` in the shell if your lab environment requires it. Use `HOST=0.0.0.0` only on a trusted network, because there is no authentication.
 
+## Optional: LLM-based NLU (Member 3)
+By default the assistant uses the regex parser and needs no GPU. Setting `USE_LLM=1` makes it parse each message with a local LLM through [Ollama](https://ollama.com), and fall back to regex on any failure.
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+ollama serve &                                  # no systemd in the lab container
+ollama pull qwen2.5:7b-instruct                 # about 4.7 GB, 4-bit
+USE_LLM=1 python -m src.app                     # warms the model at start-up
+```
+
+- CONFIRM and CANCEL are always decided by regex, so the approval gate never depends on the model.
+- The model returns JSON (`intent`, `sensor_ids`, `zone_id`, `time_phrase`). It is validated against closed lists; sensor IDs not written in the message are dropped; Python converts the time phrase to timestamps.
+- If Ollama is down, slow (3 s per turn) or returns invalid JSON, the turn uses the regex result. The app still starts if the warm-up fails.
+- Optional variables: `OLLAMA_URL`, `OLLAMA_MODEL`.
+
 ## API
 
 | Method and path | Purpose |
@@ -64,13 +79,15 @@ Full outputs: `docs/SAMPLE_TRANSCRIPTS.md`.
 ```bash
 python -m pytest -v
 python -m scripts.evaluate           # metrics
+python -m scripts.evaluate_nlu --parser llm   # NLU accuracy (needs Ollama)
+python -m scripts.time_nlu           # NLU and full-turn latency
 python -m scripts.make_transcripts   # transcripts
 python -m scripts.make_test_report   # expected vs actual table
 python scripts/generate_data.py      # regenerate datasets (seed 57)
 ```
 
 ## Current Phase I limitations
-- Regex intent detection covers a limited set of English phrasings; one sensor per question.
+- Regex intent detection covers a limited set of English phrasings; one sensor per question. The optional LLM NLU raises exact match from 0.429 to 0.714 but needs a GPU and Ollama.
 - "Today" is relative to the dataset clock (2026-07-15 18:00), not the real date.
 - Thresholds are hand-set and checked only on synthetic data.
 - Confidence is a heuristic score, not a probability.
@@ -98,6 +115,7 @@ Each member commits their own work from their own account. See `CONTRIBUTIONS.md
 1. Flask documentation, https://flask.palletsprojects.com/
 2. pytest documentation, https://docs.pytest.org/
 3. Python `statistics` and `datetime`, https://docs.python.org/3/library/
-4. R. W. Sinnott, "Virtues of the Haversine", *Sky and Telescope*, 68(2), 1984.
+4. Ollama, https://ollama.com; Qwen2.5 model card, https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+5. R. W. Sinnott, "Virtues of the Haversine", *Sky and Telescope*, 68(2), 1984.
 
 AI assistance: `docs/AI_DISCLOSURE.md`.
