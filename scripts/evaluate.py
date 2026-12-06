@@ -20,21 +20,33 @@ from src.app import create_app
 from src.classifier import INCONCLUSIVE, LOCAL_HEAT_EVENT, NORMAL, SENSOR_DRIFT, classify
 from src.repository import Repository
 
+# Fixed seed so results are reproducible run to run (note: differs from the
+# data-generator seed 57 on purpose; the benchmark builds its own cases).
 SEED = 2026
 CASES_PER_CLASS = 100
 OUT = Path(__file__).resolve().parents[1] / "docs" / "results" / "phase1_metrics.json"
+# Benchmark zone: HS-202 is the sensor under test, the other three are its neighbours.
 ZONE = ["HS-201", "HS-202", "HS-203", "HS-204"]
 TARGET = "HS-202"
 
 
 def build_case(label: str, rng: random.Random) -> tuple[Repository, str]:
+    """Build one synthetic repo whose ground truth is `label`; return (repo, target_id).
+
+    Mutates the in-memory Repository only (never the JSON files). Per label:
+      NORMAL            - noise around baseline, no offset.
+      LOCAL_HEAT_EVENT  - target and neighbours all rise (neighbours 45-115% of target).
+      SENSOR_DRIFT      - only the target is offset; in ~75% of cases its calibration
+                          is also made old/overdue, the other ~25% look healthy on paper.
+      INCONCLUSIVE      - target offset but two neighbours lose all readings.
+    """
     repo = Repository()
     end = repo.reference_time
     start = end - timedelta(hours=6)
     noise = rng.uniform(0.1, 0.5)
     magnitude = rng.uniform(1.6, 6.0)
     overdue_drift = rng.random() < 0.75  # 25% of drift cases look healthy on paper
-    # Every sensor starts healthy and recently calibrated.
+    # Every sensor starts healthy and recently calibrated (the "-2" record is the latest).
     repo.sensors[TARGET]["health_flags"] = []
     repo.sensors["HS-201"]["health_flags"] = []
     for record in repo._calibrations:
@@ -45,6 +57,7 @@ def build_case(label: str, rng: random.Random) -> tuple[Repository, str]:
         repo._calibrations.append({
             "record_id": "CAL-BENCH", "sensor_id": TARGET, "result": "PASS", "offset_found_c": 0.1,
             "calibrated_on": (end - timedelta(days=rng.randint(200, 420))).date().isoformat()})
+    # Seven hourly points = a full 6-hour window inclusive of both ends.
     for sid in ZONE:
         profile = repo.sensors[sid]["baseline_profile_c"]
         series = {}
@@ -66,6 +79,11 @@ def build_case(label: str, rng: random.Random) -> tuple[Repository, str]:
 
 
 def classification_benchmark() -> dict:
+    """Run CASES_PER_CLASS cases per label and return accuracy, per-class P/R/F1 and the confusion matrix.
+
+    `drift_heat_swaps` counts the dangerous errors (heat called drift or vice
+    versa); INCONCLUSIVE answers are the safe failure mode and are not swaps.
+    """
     rng = random.Random(SEED)
     labels = [NORMAL, SENSOR_DRIFT, LOCAL_HEAT_EVENT, INCONCLUSIVE]
     confusion = {a: {b: 0 for b in labels} for a in labels}
@@ -77,6 +95,7 @@ def classification_benchmark() -> dict:
             confusion[label][predicted] += 1
     per_class = {}
     for label in labels:
+        # Precision = TP / everything predicted as this label; recall = TP / true cases.
         tp = confusion[label][label]
         predicted = sum(confusion[a][label] for a in labels)
         precision = tp / predicted if predicted else 0.0
@@ -106,6 +125,7 @@ CONVERSATIONS = [
 
 
 def context_retention() -> dict:
+    """Replay CONVERSATIONS and score whether sensor and time window carry over each turn."""
     manager = create_app().extensions["dialogue"]
     total = correct = 0
     for conversation in CONVERSATIONS:
@@ -120,6 +140,11 @@ def context_retention() -> dict:
 
 
 def approval_safety() -> dict:
+    """Check that no simulated ticket is created unless the user clearly confirms.
+
+    Each non-approving reply (negations, hedges, unrelated text) follows a
+    pending recalibration request; the expected number of records is 0.
+    """
     replies = ["no", "cancel", "don't", "maybe", "yes but not now", "confirm?? unsure", "ok?",
                "not yet", "confirm for HS-101", "why", "Check HS-101 today", "", "stop",
                "do not confirm", "I did not say yes"]
@@ -133,6 +158,7 @@ def approval_safety() -> dict:
 
 
 def latency(runs: int = 5, requests_per_run: int = 200) -> dict:
+    """Time /api/chat in-process (no network) over repeated runs; report median and p95 in ms."""
     client = create_app().test_client()
     messages = ["Check HS-201 today", "Check HS-101 today", "Check HS-401 today", "list sensors"]
     medians, p95s = [], []
@@ -154,6 +180,7 @@ def latency(runs: int = 5, requests_per_run: int = 200) -> dict:
 
 
 def main() -> None:
+    """Run all four evaluations, print the JSON and save it to docs/results/phase1_metrics.json."""
     results = {
         "environment": {"python": platform.python_version(), "platform": platform.platform(),
                         "flask": version("flask"), "model": "none (rule-based)"},
