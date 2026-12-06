@@ -22,7 +22,6 @@ SCENARIOS = [
     ("NEG-SCOPE-01", "negative", ["book me a flight"], "out_of_scope"),
 ]
 
-
 def observed(body: dict) -> str:
     decision = body["data"].get("decision")
     if decision:
